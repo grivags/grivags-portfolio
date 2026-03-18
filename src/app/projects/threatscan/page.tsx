@@ -10,7 +10,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 export default function ThreatScanPage() {
     return (
         <div className="min-h-screen bg-background pt-24 pb-20 px-6 lg:px-12 bg-[#0a0f18] text-foreground">
-            <div className="max-w-4xl mx-auto w-full">
+            <div className="max-w-7xl mx-auto px-6">
                 
                 {/* Breadcrumb Navigation */}
                 <Breadcrumb 

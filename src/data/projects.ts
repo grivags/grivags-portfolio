@@ -1,8 +1,7 @@
-// src/types/projects.ts
-
 import { Project } from "@/types";
 import ThreatscanImg from "@/images/Threatscan.webp";
 import JSPropertyImg from "@/images/JSProperty.jpeg";
+import SecureVaultImg from "@/images/SecureVault.png";
 
 export const projects: Project[] = [
     {
@@ -59,6 +58,33 @@ export const projects: Project[] = [
         githubUrl: "https://github.com/grivags/jsproperty",
         isFeatured: true,
         liveDemo: "https://jsproperty.com",
+        completionDate: "2026-01"
+    },
+    {
+        id: "3",
+        title: "SecureVault",
+        slug: "securevault",
+        category: "Cloud",
+        description: "Cloud-native encryption service utilizing zero-knowledge architecture. Protects enterprise data across multi-cloud environments with hardware security modules.",
+        thumbnail: SecureVaultImg,
+        tags: ["CLOUD", "CRYPTOGRAPHY", "AWS"],
+        details: {
+            problemStatement: "Securing data across multi-cloud environments is complex and often relies on centralized key management, creating a single point of failure.",
+            solution: "Implemented a zero-knowledge architecture using decentralized HSMs for key management, ensuring data is encrypted at rest and in transit.",
+            architecture: [
+                "Decentralized HSM Key Management",
+                "Multi-Cloud Data Synchronization",
+                "Zero-Knowledge Encryption Engine",
+                "Real-time Security Monitoring"
+            ],
+            techStack: [
+                { name: "AWS" },
+                { name: "Rust" },
+                { name: "Terraform" },
+                { name: "Docker" }
+            ]
+        },
+        isFeatured: false,
         completionDate: "2026-01"
     }
 ]

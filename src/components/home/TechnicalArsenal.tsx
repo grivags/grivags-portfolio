@@ -1,7 +1,7 @@
 // src/components/TechnicalArsenal.tsx
 
 import { technicalSkills } from "@/data/technical";
-import TechnicalCard from "./ui/TechnicalCard";
+import TechnicalCard from "@/components/ui/TechnicalCard";
 
 export default function TechnicalArsenal() {
     return (

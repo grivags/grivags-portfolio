@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { ThemeToggle }from "@/components/providers/ThemeToggle";
+// import { ThemeToggle }from "@/components/providers/ThemeToggle";
 import { Terminal } from "lucide-react";
 
 export default function Navbar() {
@@ -31,7 +31,7 @@ export default function Navbar() {
                     </div>
 
                     {/* Theme Toggle Button */}
-                    <ThemeToggle />
+                    {/* <ThemeToggle /> */}
 
                     {/* Resume Button */}
                     <Link

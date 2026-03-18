@@ -1,6 +1,6 @@
 // src/components/AboutSection.tsx
 
-import AboutCard from "./ui/AboutCard";
+import AboutCard from "@/components/ui/AboutCard";
 
 export default function AboutSection() {
     return (

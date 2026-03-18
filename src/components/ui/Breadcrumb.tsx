@@ -4,7 +4,7 @@ import Link from "next/link";
 
 interface BreadcrumbProps {
     category: string;
-    title: string;
+    title?: string;
 }
 
 export default function Breadcrumb({ category, title }: BreadcrumbProps) {
@@ -13,8 +13,12 @@ export default function Breadcrumb({ category, title }: BreadcrumbProps) {
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span className="mx-2">{'>'}</span>
             <Link href="/projects" className="hover:text-white transition-colors">{category}</Link>
-            <span className="mx-2">{'>'}</span>
-            <span className="text-[#3b82f6]">{title}</span>
+            {title && (
+                <>
+                    <span className="mx-2">{'>'}</span>
+                    <span className="text-[#3b82f6]">{title}</span>
+                </>
+            )}
         </nav>
     )
 }
