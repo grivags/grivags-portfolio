@@ -1,9 +1,9 @@
 // src/components/HeroSection.tsx
 
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Shield } from "lucide-react";
 import ProfilePic from "@/images/Profile.jpg";
+import Button from "@/components/ui/Button";
 
 export default function HeroSection() {
     return (
@@ -48,20 +48,14 @@ export default function HeroSection() {
 
                         {/* CTA Buttons */}
                         <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-                            <Link
-                                href="#work"
-                                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#4F86F7] text-white text-sm font-bold hover:bg-blue-500 transition-all shadow-[0_0_24px_rgba(79,134,247,0.35)] hover:shadow-[0_0_32px_rgba(79,134,247,0.55)] w-full sm:w-auto"
-                            >
+                            <Button href="#work" variant="primary">
                                 Explore Work
                                 <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-                            </Link>
+                            </Button>
 
-                            <Link
-                                href="#contact"
-                                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-white/5 text-white text-sm font-bold border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all w-full sm:w-auto"
-                            >
+                            <Button href="#contact" variant="secondary">
                                 Get in Touch
-                            </Link>
+                            </Button>
                         </div>
                     </div>
 

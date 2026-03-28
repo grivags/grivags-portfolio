@@ -8,14 +8,14 @@ export default function Footer() {
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
                 
                 {/* Logo Section */}
-                <div className="flex items-center gap-3">
+                {/* <div className="flex items-center gap-3">
                     <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#3b82f6] text-white">
                         <Terminal size={18} strokeWidth={2.5} />
                     </div>
                     <span className="text-white font-bold tracking-widest uppercase text-sm">
                         GRIV
                     </span>
-                </div>
+                </div> */}
 
                 {/* Copyright Text */}
                 <div className="text-[13px] text-[#64748b]">

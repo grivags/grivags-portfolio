@@ -2,6 +2,7 @@ import { Project } from "@/types";
 import ThreatscanImg from "@/images/Threatscan.webp";
 import JSPropertyImg from "@/images/JSProperty.jpeg";
 import SecureVaultImg from "@/images/SecureVault.png";
+import OmnichannelImg from "@/images/Omnichannel.png";
 
 export const projects: Project[] = [
     {
@@ -28,14 +29,15 @@ export const projects: Project[] = [
             ]
         },
         paperUrl: "https://edas.info/showPaper.php?m=1571237177",
-        isFeatured: true,
+        isFeatured: false,
+        active: true,
         completionDate: "2026-01"
     },
     {
         id: "2",
         title: "JSProperty",
         slug: "jsproperty",
-        category: "Web3",
+        category: "Website",
         description: "Automated property management system leveraging Ethereum smart contracts for transparent leasing, automated payments, and maintenance request tracking.",
         thumbnail: JSPropertyImg,
         tags: ["WEB3", "NODEJS", "REACT"],
@@ -57,6 +59,7 @@ export const projects: Project[] = [
         },
         githubUrl: "https://github.com/grivags/jsproperty",
         isFeatured: true,
+        active: true,
         liveDemo: "https://jsproperty.com",
         completionDate: "2026-01"
     },
@@ -85,6 +88,38 @@ export const projects: Project[] = [
             ]
         },
         isFeatured: false,
+        active: false,
         completionDate: "2026-01"
+    },
+    {
+        id: "4",
+        title: "Omnichannel",
+        slug: "omnichannel",
+        category: "AI",
+        description: "Full-stack omnichannel customer service platform powered by LLM integration and RAG methodology. Unifies communication across channels with intelligent AI-driven responses and context-aware support.",
+        thumbnail: OmnichannelImg,
+        tags: ["AI", "LLM", "RAG", "FULLSTACK"],
+        details: {
+            problemStatement: "Customer service teams struggle with fragmented communication channels and inconsistent response quality. Agents lack real-time access to relevant knowledge, leading to slow resolution times and poor customer experience.",
+            solution: "Built an end-to-end omnichannel platform with LLM-powered response generation using prompt engineering techniques and Retrieval-Augmented Generation (RAG) to ground responses in company knowledge bases, ensuring accurate and context-aware customer interactions.",
+            architecture: [
+                "Omnichannel Message Router & Aggregator",
+                "LLM Integration with Prompt Engineering Pipeline",
+                "RAG-based Knowledge Retrieval Engine",
+                "Real-time Agent Assist Dashboard",
+                "Backend API & Database Layer"
+            ],
+            techStack: [
+                { name: "React" },
+                { name: "Node.js" },
+                { name: "Python" },
+                { name: "LangChain" },
+                { name: "PostgreSQL" },
+                { name: "Redis" }
+            ]
+        },
+        isFeatured: true,
+        active: true,
+        completionDate: "2026-03"
     }
 ]

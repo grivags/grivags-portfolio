@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Info, FileText, Github, ExternalLink } from "lucide-react";
 import { Project } from "@/types";
+import Tag from "@/components/ui/Tag";
 
 interface ProjectCardProps {
     project: Project;
@@ -30,12 +31,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-4">
                     {project.tags.map((tag) => (
-                        <span
-                            key={tag}
-                            className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#4F86F7]/10 text-[#4F86F7] border border-[#4F86F7]/20"
-                        >
-                            {tag}
-                        </span>
+                        <Tag key={tag} label={tag} />
                     ))}
                 </div>
 

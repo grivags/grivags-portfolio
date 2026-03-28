@@ -1,23 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import { Project } from "@/types";
+import Tag from "@/components/ui/Tag";
+import Button from "@/components/ui/Button";
 
 import FadeIn from "@/components/ui/FadeIn";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 
-const categories = ["All Projects", "Security", "Web3", "Cloud", "Cryptography"];
+const categories = ["All Projects", "Website", "Security", "AI"];
 
 export default function ProjectsPage() {
     const [activeCategory, setActiveCategory] = useState("All Projects");
 
+    const activeProjects = projects.filter(p => p.active);
+
     const filteredProjects = activeCategory === "All Projects"
-        ? projects
-        : projects.filter(p => 
+        ? activeProjects
+        : activeProjects.filter(p => 
             p.category === activeCategory || 
             p.tags.some(tag => tag.toLowerCase() === activeCategory.toLowerCase())
         );
@@ -30,8 +33,8 @@ export default function ProjectsPage() {
                 />
                 {/* Header */}
                 <FadeIn>
-                    <header className="mb-14 mt-6">
-                        <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">Portfolio</h1>
+                    <header className="mt-8 mb-10">
+                        <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">Projects</h1>
                         <p className="text-lg text-zinc-400 max-w-2xl leading-relaxed">
                             A collection of technical projects, open-source contributions, and high-performance security solutions I&apos;ve built over the years.
                         </p>
@@ -40,7 +43,7 @@ export default function ProjectsPage() {
 
                 {/* Filters */}
                 <FadeIn delay={0.1}>
-                    <div className="flex flex-wrap gap-3 mb-16">
+                    <div className="flex flex-wrap gap-3 mb-10">
                         {categories.map((category) => (
                             <button
                                 key={category}
@@ -48,7 +51,7 @@ export default function ProjectsPage() {
                                 className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
                                     activeCategory === category
                                         ? "bg-[#3b82f6] text-white shadow-[0_0_20px_rgba(59,130,246,0.4)]"
-                                        : "bg-[#1a2332] text-zinc-400 hover:bg-[#232f45] hover:text-white"
+                                        : "bg-[#151d2e] text-zinc-400 border border-white/[0.05] hover:bg-[#1e2a3f] hover:text-white"
                                 }`}
                             >
                                 {category}
@@ -57,10 +60,10 @@ export default function ProjectsPage() {
                     </div>
                 </FadeIn>
 
-                {/* Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {/* Grid — key forces full re-render on category switch */}
+                <div key={activeCategory} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {filteredProjects.map((project, index) => (
-                        <FadeIn key={project.id} delay={0.2 + (index * 0.1)}>
+                        <FadeIn key={project.id} delay={0.15 + (index * 0.08)} className="h-full">
                             <ProjectGalleryCard project={project} />
                         </FadeIn>
                     ))}
@@ -72,9 +75,9 @@ export default function ProjectsPage() {
 
 function ProjectGalleryCard({ project }: { project: Project }) {
     return (
-        <div className="group bg-[#141b29] rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)]">
+        <div className="group bg-[#141b29] border border-white/[0.05] rounded-2xl overflow-hidden flex flex-col h-[520px] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)]">
             {/* Thumbnail */}
-            <div className="relative bg-[#0b101a] aspect-video overflow-hidden">
+            <div className="relative bg-[#0b101a] aspect-video overflow-hidden shrink-0">
                 <Image
                     src={project.thumbnail}
                     alt={project.title}
@@ -85,37 +88,40 @@ function ProjectGalleryCard({ project }: { project: Project }) {
             </div>
 
             {/* Content */}
-            <div className="p-8 flex flex-col flex-1">
+            <div className="p-8 flex flex-col flex-1 min-h-0">
                 {/* Tags */}
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="flex flex-wrap gap-2 mb-4 shrink-0">
                     {project.tags.map((tag) => (
-                        <span
-                            key={tag}
-                            className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#4F86F7]/10 text-[#4F86F7] border border-[#4F86F7]/20"
-                        >
-                            #{tag}
-                        </span>
+                        <Tag key={tag} label={tag}/>
                     ))}
                 </div>
 
                 {/* Project Title */}
-                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-[#4F86F7] transition-colors">
+                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-[#4F86F7] transition-colors shrink-0">
                     {project.title}
                 </h3>
 
-                {/* Description */}
-                <p className="text-zinc-400 text-[15px] leading-relaxed mb-8 flex-1">
-                    {project.description}
-                </p>
+                {/* Description - overflow-hidden prevents flex blowout */}
+                <div className="flex-1 min-h-0 overflow-hidden mb-6">
+                    <p
+                        className="text-zinc-400 text-[15px] leading-relaxed overflow-hidden"
+                        style={{
+                            display: "-webkit-box",
+                            WebkitLineClamp: 4,
+                            WebkitBoxOrient: "vertical",
+                        }}
+                    >
+                        {project.description}
+                    </p>
+                </div>
 
-                {/* View Case Study Button */}
-                <Link
-                    href={`/projects/${project.slug}`}
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/5 text-white text-sm font-bold border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group/btn"
-                >
-                    View Case Study
-                    <ArrowRight size={16} className="transition-transform group-hover/btn:translate-x-1" />
-                </Link>
+                {/* View Case Study Button - Anchored to the bottom */}
+                <div className="mt-auto shrink-0">
+                    <Button href={`/projects/${project.slug}`} variant="secondary" className="w-full group/btn">
+                        View Case Study
+                        <ArrowRight size={16} className="transition-transform group-hover/btn:translate-x-1" />
+                    </Button>
+                </div>
             </div>
         </div>
     );

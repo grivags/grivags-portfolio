@@ -23,7 +23,7 @@ export default function FeaturedProjects() {
             </div>
             <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    {projects.filter((project) => project.isFeatured).map((project) => (
+                    {projects.filter((project) => project.isFeatured && project.active).map((project) => (
                         <ProjectCard key={project.id} project={project} />
                     ))}
                 </div>

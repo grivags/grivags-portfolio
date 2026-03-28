@@ -38,6 +38,7 @@ export interface Project {
 
     // Metadata
     isFeatured: boolean;
+    active: boolean;
     completionDate: string;
 }
 
